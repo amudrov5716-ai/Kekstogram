@@ -1,6 +1,6 @@
-# Личный проект «{{projectTitle}}»
+# Личный проект «{{kekstagram}}»
 
-* Студент: [{{userName}}]({{userProfile}}).
+* Студент: [{{Алексей Мудров}}]({{https://github.com/amudrov5716-ai/Kekstogram.git}}).
 * Наставник: `Неизвестно`.
 
 ---

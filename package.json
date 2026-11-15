@@ -2,13 +2,13 @@
   "name": "kekstagram",
   "version": "31.0.0",
   "private": true,
-  "description": "Личный проект «{{projectTitle}}» от HTML Academy",
+  "description": "Личный проект «{{kekstagram}}» от HTML Academy",
   "repository": {
     "type": "git",
     "url": "{{sshUrl}}"
   },
   "bugs": {
-    "url": "{{bugsUrl}}"
+    "url": "{{https://github.com/amudrov5716-ai/Kekstogram.git}}"
   },
   "devDependencies": {
     "eslint": "8.48.0",
@@ -23,5 +23,8 @@
   "engines": {
     "node": "^20",
     "npm": "^10"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true
   }
 }
