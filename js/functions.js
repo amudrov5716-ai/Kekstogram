@@ -323,3 +323,96 @@
 // console.log(
 //   createWizard()
 // );
+
+
+// // Создание описаний фото целиком
+// // Магические числа
+// const PHOTO_COUNT = 25;
+// const AVATAR_QUANITY = {MIN : 1, MAX : 6};
+// const LIKES_QUANITY = {MIN : 15, MAX : 200};
+// const COMMENTS_QUANITY = {MIN : 0, MAX : 30};
+
+
+// // Варианты комментов
+// const MESSAGES = [
+//   'Всё отлично!',
+//   'В целом всё неплохо. Но не всё.',
+//   'Когда вы делаете фотографию, хорошо бы убирать палец из кадра. В конце концов это просто непрофессионально.',
+//   'Моя бабушка случайно чихнула с фотоаппаратом в руках и у неё получилась фотография лучше.',
+//   'Я поскользнулся на банановой кожуре и уронил фотоаппарат на кота и у меня получилась фотография лучше.',
+//   'Лица у людей на фотке перекошены, как будто их избивают. Как можно было поймать такой неудачный момент?!'];
+
+// // Варианты имён
+// const NAMES = [
+//   'Андрей',
+//   'Алексей',
+//   'Антон',
+//   'Кирилл',
+//   'Олег',
+//   'Николай',
+//   'Владимир',
+//   'Иван',
+//   'Игорь',
+//   'Маруся'
+// ];
+
+// // Функция создает один или два комментария случайно
+// const generateMessage = () => {
+//   const randomMessage = () => {
+//     return getRandomInteger(0, MESSAGES.length - 1);
+//   }
+//   if (getRandomInteger(1, 2) === 1) {
+//     return MESSAGES[randomMessage()];
+//   }
+//   let message1 = randomMessage();
+//   let message2 = randomMessage();
+//   while (MESSAGES.length > 1 && message1 === message2) {
+//     message2 = randomMessage();
+//   }
+//   return `${MESSAGES[message1]} ${MESSAGES[message2]}`;
+// }
+
+// // функция создает объект комментарий
+// const createUniqueIdComment = createIdGenerator();
+
+// const createComment = () => {
+// const id = createUniqueIdComment();
+//   const avatarId = getRandomInteger(AVATAR_QUANITY.MIN, AVATAR_QUANITY.MAX);
+//   const message = generateMessage();
+//   const nameId = getRandomInteger(0, NAMES.length - 1);
+//   return {
+//     id,
+//     avatar: `img/avatar-${avatarId}.svg`,
+//     message: message,
+//     name: NAMES[nameId],
+//   };
+// }
+
+// // функция создает массив объектов комментариев количеством от min до max
+// const createArrComments = () => Array.from(
+//   { length: getRandomInteger(COMMENTS_QUANITY.MIN, COMMENTS_QUANITY.MAX) },
+//   createComment
+// );
+
+// // Функция создает объект описание фотографии
+// const generatePhotoId = createIdGenerator();
+
+// const createPhoto = () => {
+//   const likes = getRandomInteger(LIKES_QUANITY.MIN, LIKES_QUANITY.MAX);
+//   const id = generatePhotoId();
+//   return {
+//     id,
+//     url: `photos/${id}.jpg`,
+//     description: `Описание фотографии - ${id}`,
+//     likes: likes,
+//     comments: createArrComments(),
+//   };
+// }
+
+// // Функция создает массив объектов описаний фотографий
+// const createArrPhotos = () => Array.from(
+//   { length: PHOTO_COUNT},
+//   createPhoto
+// );
+
+// console.log(createArrPhotos());
