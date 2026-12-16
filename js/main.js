@@ -1,5 +1,5 @@
-import './util.js';
-import './data.js';
-import {createArrPhotos} from './data.js';
+import { similarPosts } from './data';
+import { renderPosts } from './miniature-rendering.js';
+const photoConteiner = document.querySelector('.pictures');
 
-console.log(createArrPhotos());
+renderPosts(photoConteiner, similarPosts);

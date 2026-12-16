@@ -58,8 +58,9 @@ const createPhoto = () => {
 
 // Функция создает массив объектов описаний фотографий
 const createArrPhotos = () => Array.from(
-  { length: PHOTO_COUNT},
-  createPhoto
+  {length: PHOTO_COUNT}, createPhoto
 );
 
-export {createArrPhotos};
+const similarPosts = createArrPhotos();
+
+export {similarPosts};

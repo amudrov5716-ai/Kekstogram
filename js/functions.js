@@ -813,3 +813,45 @@
 
 
 */
+
+
+////Код репедеринга постов
+// import {similarPosts} from './data.js';
+// console.log(similarPosts);
+
+// let templateCreateArrPhotos = document.querySelector('#picture').content.querySelector('.picture');
+// let photoContainer = document.querySelector('.pictures');
+// let arrPhotos = similarPosts;
+// let fragment = document.createDocumentFragment();
+
+// arrPhotos.forEach(({url, description, likes, comments}) => {
+//   const elementPhoto = templateCreateArrPhotos.cloneNode(true);
+// elementPhoto.querySelector('.picture__img').src = url;
+// elementPhoto.querySelector('.picture__img').alt = description;
+// elementPhoto.querySelector('.picture__comments').textContent = likes;
+// elementPhoto.querySelector('.picture__likes').textContent = comments.length;
+// fragment.append(elementPhoto);
+// });
+// photoContainer.append(fragment);
+
+
+
+////Функция репедеринга постов на основе предыдущей
+// const templateSample = document.querySelector('#picture').content.querySelector('.picture');
+// const emptyFragment = document.createDocumentFragment();
+
+// const renderPosts = function (conteiner, funcSimilarPosts) {
+//   funcSimilarPosts.forEach(({ url, description, likes, comments }) => {
+//     const cloneSample = templateSample.cloneNode(true);
+//     const photoImg = cloneSample.querySelector('.picture__img')
+//     photoImg.src = url;
+//     photoImg.alt = description;
+//     cloneSample.querySelector('.picture__likes').textContent = likes;
+//     cloneSample.querySelector('.picture__comments').textContent = comments.length;
+//     emptyFragment.append(cloneSample);
+//   });
+
+//   conteiner.append(emptyFragment);
+// };
+
+// export { renderPosts };
