@@ -416,3 +416,400 @@
 // );
 
 // console.log(createArrPhotos());
+
+
+
+////код создания карточек товара на js
+// var cardsData = [
+//   {
+//     isAvailable: true,
+//     imgUrl: 'device/item-1.jpg',
+//     text: 'Селфи-палка для начинающих',
+//     price: 200,
+//     isSpecial: false
+//   },
+//   {
+//     isAvailable: false,
+//     imgUrl: 'device/item-2.jpg',
+//     text: 'Профессиональная селфи-палка',
+//     price: 1500,
+//     isSpecial: false
+//   },
+//   {
+//     isAvailable: true,
+//     imgUrl: 'device/item-3.jpg',
+//     text: 'Непотопляемая селфи-палка',
+//     price: 2500,
+//     isSpecial: false
+//   },
+//   {
+//     isAvailable: true,
+//     imgUrl: 'device/item-4.jpg',
+//     text: 'Селфи-палка «Следуй за мной»',
+//     price: 4900,
+//     isSpecial: true,
+//     specialPrice: 100
+//   }
+// ];
+
+// var makeElement = function (tagName, className, text) {
+//   var element = document.createElement(tagName);
+//   element.classList.add(className);
+//   if (text) {
+//     element.textContent = text;
+//   }
+//   return element;
+// };
+
+// var createCard = function (product) {
+//   var listItem = makeElement('li', 'product');
+
+//   var title = makeElement('h2', 'product__title', product.text);
+//   listItem.appendChild(title);
+
+//   var picture = makeElement('img', 'product__image');
+//   picture.src = product.imgUrl;
+//   picture.alt = product.text;
+//   listItem.appendChild(picture);
+
+//   var price = makeElement('p', 'product__price', product.price);
+//   listItem.appendChild(price);
+
+//   var availabilityClass = 'product--available';
+//   if (!product.isAvailable) {
+//     availabilityClass = 'product--unavailable';
+//   }
+//   listItem.classList.add(availabilityClass);
+
+//   if (product.isSpecial) {
+//     listItem.classList.add('product--special');
+//     var specialPrice = makeElement('p', 'product__special-price', product.specialPrice);
+//     listItem.appendChild(specialPrice);
+//   }
+
+//   return listItem;
+// };
+
+// var cardList = document.querySelector('.products');
+
+// for (var i = 0; i < cardsData.length; i++) {
+//   var cardItem = createCard(cardsData[i]);
+//   cardList.appendChild(cardItem);
+//   }
+
+
+
+// //Еще один код создания карточек товара на js
+// var cardsData = [
+//   {
+//     inStock: true,
+//     imgUrl: 'gllacy/choco.jpg',
+//     text: 'Сливочно-кофейное с кусочками шоколада',
+//     price: 310,
+//     isHit: true,
+//     specialOffer: 'Двойная порция сиропа бесплатно!'
+//   },
+//   {
+//     inStock: false,
+//     imgUrl: 'gllacy/lemon.jpg',
+//     text: 'Сливочно-лимонное с карамельной присыпкой',
+//     price: 125,
+//     isHit: false
+//   },
+//   {
+//     inStock: true,
+//     imgUrl: 'gllacy/cowberry.jpg',
+//     text: 'Сливочное с брусничным джемом',
+//     price: 170,
+//     isHit: false
+//   },
+//   {
+//     inStock: true,
+//     imgUrl: 'gllacy/cookie.jpg',
+//     text: 'Сливочное с кусочками печенья',
+//     price: 250,
+//     isHit: false
+//   },
+//   {
+//     inStock: true,
+//     imgUrl: 'gllacy/creme-brulee.jpg',
+//     text: 'Сливочное крем-брюле',
+//     price: 190,
+//     isHit: false
+//   }
+// ];
+
+// var constructorElement = function (nameFather, nameElement, text, classElement) {
+//   var element = document.createElement(nameElement);
+//   element.textContent = text;
+//   element.classList.add(classElement);
+//   nameFather.appendChild(element);
+//   return nameFather;
+// }
+
+// var card = function (arr) {
+//   var cardOne = document.createElement('li');
+//   cardOne.classList.add('good');
+
+
+//   var classStock = 'good--unavailable';
+//   if (arr.inStock) {
+//     classStock = 'good--available';
+//   }
+//   cardOne.classList.add(classStock);
+
+//  constructorElement(cardOne, 'h2', arr.text, 'good__description');
+
+
+
+//   var imagen = document.createElement('img');
+//   imagen.classList.add('good__image');
+//   imagen.src = arr.imgUrl;
+//   imagen.alt = arr.text;
+//   cardOne.appendChild(imagen);
+
+//  var price = `${arr.price}\u20BD/кг`;
+//   constructorElement(cardOne, 'p', price, 'good__price');
+
+
+// if (arr.isHit) {
+//   cardOne.classList.add('good--hit');
+//   constructorElement(cardOne, 'p', arr.specialOffer, 'good__special-offer');
+//   }
+
+
+//   return cardOne;
+// }
+
+// var good = document.querySelector('.goods');
+// var cardItem;
+// for (let i = 0; i < cardsData.length; i++) {
+//   cardItem = card(cardsData[i]);
+//   good.appendChild(cardItem);
+// }
+// /* Техническое задание
+
+//  Помнишь магазин мороженого? Нужно создать карточки товаров, основываясь на данных, полученных с сервера.
+
+// Данные — массив объектов cardsData, один элемент соответствует одному товару. У каждого объекта есть следующие свойства:
+
+// - inStock — доступность товара. Если значение true — товар доступен (для такого продукта верстальщик подготовил класс good--available), если false — продукта нет в наличии (товар с классом good--unavailable).
+// - imgUrl — ссылка на изображение товара.
+// - text — название продукта.
+// - price — цена.
+// - isHit — является ли товар хитом продаж. Если значение true — продукт «хитовый». Для такого товара подготовлен класс good--hit.
+// - specialOffer — специальное предложение, которое есть только у хита продаж. Должно находиться в абзаце с классом good__special-offer и быть самым последним дочерним элементом в карточке.
+
+// Вот пример вёрстки одной карточки в каталоге:
+
+// <ul class="goods">
+//   <li class="good">
+//     <h2 class="good__description">Сливочно-кофейное с кусочками шоколада</h2>
+//     <img class="good__image" src="gllacy/choco.jpg" alt="Сливочно-кофейное с кусочками шоколада">
+//     <p class="good__price">110₽/кг</p>
+//   </li>
+//   ...
+// </ul>
+
+// Обрати внимание, что текст в атрибуте alt у изображения должен быть таким же, как и название товара.
+
+// Создай функцию renderCards, которая будет принимать на вход массив данных, вызови её, передав cardsData, и отрисуй на странице карточки мороженого.
+
+// */
+
+// //Код взаимодействия с пользователем, открыть попап нажатием на кнопку
+// //  не переходя по ссылке, закрыть попап нажатием на кнопку и нажатием на ESC.
+// let popup = document.querySelector('.popup');
+// let button = document.querySelector('.button-show');
+// let buttonHide = document.querySelector('.button-hide');
+// button.addEventListener('click', function (evt) {
+//   evt.preventDefault();
+//   popup.classList.add('popup--open');
+//   });
+// buttonHide.addEventListener('click', function () {
+//   popup.classList.remove('popup--open');
+//   });
+// document.addEventListener('keydown', function (evt) {
+//   if(evt.keyCode == 27) {
+//     popup.classList.remove('popup--open');
+//     }
+//   });
+
+// /* Техническое задание
+
+// Нужно запрограммировать взаимодействие с пользователем.
+
+// В разметке есть попап (класс 'popup').
+
+// Клик по кнопке «Показать подробности» (класс 'button-show') должен вызвать показ окна на странице. У попапа должен появиться класс 'popup--open'.
+
+// Клик крестику в теле попапа (класс 'button-hide') должен спрятать окно со страницы. Для этого нужно удалить класс 'popup--open' у окна.
+
+// Кроме этого, если окно на странице, а пользователь нажал клавишу ESC, попап тоже должен исчезнуть. Закрытие попапа должно срабатывать только по этой клавише, нажатие на другие клавиши не должны влиять на положение всплывающего окна.
+
+// И не забывай, что кнопка «Показать подробности» свёрстана ссылкой. Не забудь отменить переход по этой ссылке.
+
+// */
+
+
+// //Код описание ниже
+// var pictures = [
+//   'gallery-tomato/tomato-red-large.jpg',
+//   'gallery-tomato/tomato-yellow-large.jpg',
+//   'gallery-tomato/tomato-strange-large.jpg'
+// ];
+
+// var prewiewElements = document.querySelectorAll('.gallery__picture-preview');
+// var bigPicture = document.querySelector('.full-picture');
+
+// var addSrc = function (prewElement, picture) {
+
+// prewElement.addEventListener('click', function () {
+//   bigPicture.src = picture;
+//   });
+
+//   }
+//   for(var i = 0; i < pictures.length; i++) {
+//     addSrc(prewiewElements[i], pictures[i]);
+//     }
+
+// /* Техническое задание
+
+//  Нужно оживить галерею с фотографиями товаров.
+
+// В галерее есть миниатюры (элементы с классом 'gallery__picture-preview') и большое изображение (класс 'full-picture').
+
+// После клика по превью большая фотография должна поменяться. Большое изображение должно быть таким же, как и в миниатюре, только большего размера.
+
+// Пути к полноразмерным фотографиям находятся в массиве pictures. Порядок элементов в массиве такой же, как и порядок миниатюр в разметке.
+
+// */
+
+
+
+// //Код добавление комментариев,
+// // с выбором приоритетная задача(добавить класс)
+// // или не приоритетная
+// let list = document.querySelector('.todo-list');
+// let input = document.querySelector('.todo-input');
+// let form = document.querySelector('.todo-form');
+// let priority = document.querySelector('.todo-priority');
+
+// priority.onclick = function () {
+//   priority.classList.toggle('is-important');
+//   if (priority.classList.contains('is-important')) {
+//     priority.textContent = 'Важная задача';
+//   } else {
+//     priority.textContent = 'Обычная задача';
+//   }
+// };
+
+// form.onsubmit = function (evt) {
+//   evt.preventDefault();
+//   let task = document.createElement('li');
+//   task.textContent = input.value;
+//   list.append(task);
+
+//   if(priority.classList.contains('is-important')) {
+//     task.classList.add('is-important');
+
+//   }
+
+// };
+
+// /*
+// 1. Каждая задача в списке — это элемент li. При отправке формы (переменная form) новая задача добавляется в конец списка (переменная list).
+// 2. Текст задачи берётся из поля ввода (переменная input).
+// 3. Если у переключателя приоритета (переменная priority) есть класс is-important, то новой задаче также добавляется класс is-important.
+// 4. Бонус: после того, как задача добавится в список, поле ввода можно очистить. Но можно не очищать. Подходят оба варианта.
+// */
+
+
+
+
+// //Код рабочая клавиатура
+// /*
+// Кнопки с буквами и «пробел» имеют класс key, а дисплей — класс display.
+
+// При клике на кнопку с буквой или пробелом текстовое содержимое этой кнопки должно добавляться к текстовому содержимому дисплея.
+
+// Кнопка очистки имеет класс clear. При клике на неё весь текст внутри дисплея должен удаляться, для этого в текстовое содержимое дисплея нужно записать пустую строку.
+// */
+// let buttons = document.querySelectorAll('.key');
+// let display = document.querySelector('.display');
+// let clear = document.querySelector('.clear');
+// console.log(buttons);
+// console.log(display);
+
+// for(let button of buttons){
+//   button.addEventListener('click', function() {
+//     let buttonText;
+//     buttonText = button.textContent;
+//     display.append(buttonText);
+//     })
+
+//   }
+//   clear.addEventListener('click', function() {
+//     display.textContent = "";
+//     });
+
+
+
+// // Содержимое Template - document-fragment
+// var messageTemplate = document.querySelector('#message-template').content;
+// // Шаблон сообщения из Тemplate
+// var blockMessage = messageTemplate.querySelector('.chat-message');
+// // Контейнер куда добавлять новое сообщение
+// var list = document.querySelector('.chat-content');
+// // Форма из оторой отправляются сообщения
+// var chatForm = document.querySelector('.chat-form');
+// // Поле ввода сообщения
+// var chatFormInput = chatForm.querySelector('.chat-form-input');
+// // Кнопка отправить
+// var buttonForm = document.querySelector('.chat-form-button');
+
+// //Функция удаления элемента по нажатию кнопки удалить
+// // var defoltItem = function (item) {
+// // buttonExit.addEventListener('click', function() {
+// //   item.remove();
+// //   })
+// // }
+
+
+
+
+// buttonForm.addEventListener('click', function(evt) {
+//   evt.preventDefault();
+// // Клон шаблона
+// var message = blockMessage.cloneNode(true);
+// var messageText = message.querySelector('.chat-message-text');
+// // Кнопка крестик(закрыть)
+// var buttonExit = message.querySelector('.chat-message-button');
+// messageText.textContent = chatFormInput.value;
+// list.appendChild(message);
+// chatFormInput.value = '';
+// console.log(list);
+// console.log(buttonExit);
+// buttonExit.addEventListener('click', function() {
+// message.remove();
+// });
+//  });
+
+
+
+/*
+
+Нужно запрограммировать мессенджер. Как должна работать программа:
+
+— Шаблон сообщения находится в теге template с идентификатором message-template.
+
+— В блоке сообщения (класс chat-message) должен быть текст сообщения, кнопка удаления и имя пользователя.
+
+— Новое сообщение добавляется в конец контейнера с классом chat-content.
+
+— Чтобы добавить новое сообщение, нужно ввести текст в поле ввода (элемент с классом chat-form-input) и нажать кнопку «Отправить» (отправляет данные из формы с классом chat-form).
+
+- Чтобы удалить сообщение, нужно кликнуть по кнопке с крестиком (элемент с классом chat-message-button). Эта кнопка появляется при наведении на сообщение.
+
+
+*/
